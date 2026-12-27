@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ election.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>{{ election.title }}</h1>
+  <span class="badge {{ election.status }}">{{ "Ouvert" if election.status == "open" else "Clos" }}</span>
+</div>
+<p class="muted">{{ election.description }}</p>
+
+<section class="card">
+  <h2>Candidats</h2>
+  {% if election.status == "open" and not has_voted %}
+  <form method="post" action="{{ url_for('vote', eid=election.id) }}">
+    <input type="hidden" name="user_id" value="{{ g.user['id'] }}">
+    {% for c in candidates %}
+    <label class="choice">
+      <input type="radio" name="candidate_id" value="{{ c.id }}" required>
+      <span><strong>{{ c.name }}</strong><br><small>{{ c.program }}</small></span>
+    </label>
+    {% endfor %}
+    <button class="btn" type="submit">Valider mon vote</button>
+  </form>
+  {% else %}
+  <ul class="plain">
+    {% for c in candidates %}<li><strong>{{ c.name }}</strong> <small>{{ c.program }}</small></li>{% endfor %}
+  </ul>
+  <p class="muted">{% if has_voted %}Tu as déjà voté pour ce scrutin.{% else %}Ce scrutin est clos.{% endif %}</p>
+  {% endif %}
+  <a class="btn ghost" href="{{ url_for('results', eid=election.id) }}">Voir les résultats</a>
+</section>
+
+<section class="card">
+  <h2>Discussion</h2>
+  <form method="post" action="{{ url_for('comment', eid=election.id) }}">
+    <label>Ton commentaire <textarea name="content" rows="3" required></textarea></label>
+    <button class="btn" type="submit">Publier</button>
+  </form>
+  {% for c in comments %}
+  <div class="comment">
+    <strong>{{ c.full_name }}</strong> <small class="muted">{{ c.created_at }}</small>
+    <p>{{ c.content|safe }}</p>
+  </div>
+  {% else %}
+  <p class="muted">Aucun commentaire.</p>
+  {% endfor %}
+</section>
+{% endblock %}

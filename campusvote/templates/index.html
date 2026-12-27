@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Le vote en ligne de ton campus</h1>
+  <p>Élis tes représentants, suis la participation et consulte les résultats en quelques clics.</p>
+  {% if g.user %}
+    <a class="btn" href="{{ url_for('elections') }}">Voir les scrutins</a>
+  {% else %}
+    <a class="btn" href="{{ url_for('login') }}">Se connecter</a>
+    <a class="btn ghost" href="{{ url_for('register') }}">Créer un compte</a>
+  {% endif %}
+</section>
+<section class="grid three">
+  <div class="card stat"><strong>{{ stats.open }}</strong><span>scrutin(s) ouvert(s)</span></div>
+  <div class="card stat"><strong>{{ stats.votes }}</strong><span>vote(s) enregistré(s)</span></div>
+  <div class="card stat"><strong>{{ stats.users }}</strong><span>inscrit(s)</span></div>
+</section>
+{% endblock %}

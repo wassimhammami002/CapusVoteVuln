@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Scrutateur{% endblock %}
+{% block content %}
+<h1>Espace scrutateur</h1>
+
+<section class="card">
+  <h2>Suivi des scrutins</h2>
+  <table>
+    <tr><th>Scrutin</th><th>Statut</th><th>Votes</th><th>Action</th></tr>
+    {% for s in scrutins %}
+    <tr>
+      <td>{{ s.title }}</td>
+      <td><span class="badge {{ s.status }}">{{ "Ouvert" if s.status == "open" else "Clos" }}</span></td>
+      <td>{{ s.nb_votes }}</td>
+      <td>
+        <form method="post" action="{{ url_for('set_status', eid=s.id) }}" class="inline">
+          <input type="hidden" name="status" value="{{ 'closed' if s.status == 'open' else 'open' }}">
+          <button class="btn small" type="submit">{{ "Clôturer" if s.status == "open" else "Rouvrir" }}</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Liste d'émargement</h2>
+  <p class="muted">Qui a voté, sans voir pour qui. Recherche par nom d'utilisateur.</p>
+  <form method="get" class="searchbar">
+    <input name="q" value="{{ q }}" placeholder="ex : alice">
+    <button class="btn" type="submit">Rechercher</button>
+  </form>
+  {% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+  <table>
+    <tr><th>Utilisateur</th><th>Nom</th><th>Scrutin</th></tr>
+    {% for p in participation %}
+    <tr><td>{{ p[0] }}</td><td>{{ p[1] }}</td><td>{{ p[2] }}</td></tr>
+    {% else %}
+    <tr><td colspan="3" class="muted">Aucun résultat.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

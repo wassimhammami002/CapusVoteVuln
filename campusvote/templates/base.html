@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CampusVote{% endblock %} · CampusVote</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container bar">
+      <a class="brand" href="{{ url_for('index') }}">Campus<span>Vote</span></a>
+      <nav>
+        <a href="{{ url_for('index') }}">Accueil</a>
+        {% if g.user %}
+          <a href="{{ url_for('elections') }}">Scrutins</a>
+          {% if g.user["role"] in ("scrutateur", "admin") %}
+            <a href="{{ url_for('scrutateur') }}">Scrutateur</a>
+          {% endif %}
+          {% if g.user["role"] == "admin" %}
+            <a href="{{ url_for('admin') }}">Administration</a>
+          {% endif %}
+          <span class="who">{{ g.user["full_name"] }} <em class="badge">{{ g.user["role"] }}</em></span>
+          <a class="btn small ghost" href="{{ url_for('logout') }}">Déconnexion</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Connexion</a>
+          <a class="btn small" href="{{ url_for('register') }}">Inscription</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">CampusVote · projet DevSecOps ING-5-SSIR · application volontairement vulnérable, à usage pédagogique</div>
+  </footer>
+</body>
+</html>

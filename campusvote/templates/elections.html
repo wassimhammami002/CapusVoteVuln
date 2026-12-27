@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Scrutins{% endblock %}
+{% block content %}
+<h1>Scrutins</h1>
+<div class="grid two">
+  {% for e in elections %}
+  <article class="card">
+    <div class="row">
+      <h2>{{ e.title }}</h2>
+      <span class="badge {{ e.status }}">{{ "Ouvert" if e.status == "open" else "Clos" }}</span>
+    </div>
+    <p class="muted">{{ e.description }}</p>
+    <p class="meta">{{ e.nb_candidates }} candidats · {{ e.nb_votes }} vote(s)
+      {% if e.mine %}· <strong>tu as voté</strong>{% endif %}</p>
+    <a class="btn" href="{{ url_for('election', eid=e.id) }}">
+      {{ "Voter" if e.status == "open" and not e.mine else "Détails" }}</a>
+    <a class="btn ghost" href="{{ url_for('results', eid=e.id) }}">Résultats</a>
+  </article>
+  {% else %}
+  <p>Aucun scrutin pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}

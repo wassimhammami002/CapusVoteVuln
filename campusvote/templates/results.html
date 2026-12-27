@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Résultats{% endblock %}
+{% block content %}
+<div class="row">
+  <h1>Résultats : {{ election.title }}</h1>
+  <span class="badge {{ election.status }}">{{ "Ouvert" if election.status == "open" else "Clos" }}</span>
+</div>
+<section class="card">
+  {% for r in rows %}
+  {% set pct = (r.votes * 100 / total) if total else 0 %}
+  <div class="result">
+    <div class="row"><strong>{{ r.name }}</strong><span>{{ r.votes }} vote(s) · {{ "%.1f"|format(pct) }} %</span></div>
+    <div class="bar-bg"><div class="bar-fill" style="width: {{ pct }}%"></div></div>
+  </div>
+  {% endfor %}
+  <p class="muted">Total : {{ total }} vote(s)</p>
+  <a class="btn ghost" href="{{ url_for('elections') }}">Retour aux scrutins</a>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Inscription{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Inscription</h1>
+  <form method="post">
+    <label>Nom complet <input name="full_name" required autofocus></label>
+    <label>Nom d'utilisateur <input name="username" required></label>
+    <label>Mot de passe <input type="password" name="password" required></label>
+    <button class="btn" type="submit">Créer mon compte</button>
+  </form>
+  <p class="muted">Déjà inscrit ? <a href="{{ url_for('login') }}">Connecte-toi</a>.</p>
+</section>
+{% endblock %}
